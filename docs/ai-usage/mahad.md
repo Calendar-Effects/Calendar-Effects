@@ -120,3 +120,23 @@
 - **I did:**
   - Asked for opt-in publishing, a pinned demo command, a stream on its own server that we can pause and restart, and a replay year picker; chose the copy route over a github.sfu.ca token.
   - Spotted the confusing "big move" chart labels and the "no model scores" message.
+
+## 2026-12-05 (video, dashboard filter, public copy)
+- **Tool:** Claude Code
+- **AI did:**
+  - Reviewed the project against the course's project pages, wrote my voiceover script and recording notes, and built a phone teleprompter page with a timer and cue cards.
+  - Reviewed all five video parts (length, loudness, local transcripts) and rebuilt Sanchi's 720p clip from the deck's PDF at 4K.
+  - Edited and rendered the final video with ffmpeg: crops, pause trims, even loudness, dissolves, a speed-up to exactly 9:59, and burned-in captions it proofread. It found and fixed an audio drift at the joins.
+  - Changed the dashboard so "Retailer to follow" filters the whole page, with tests, and checked it on the hosted app.
+  - Set up the public github.com copy of the code without prices or history (decision 0016), and fixed the docs site after Areej's web edit.
+- **I did:**
+  - Recorded my two clips and exported the deck as a PDF.
+  - Spotted that Walmart was missing from the event table and that important demo content had been cut, and had it restored.
+  - Decided:
+    - the whole-page retailer filter;
+    - that nothing important is cut, with an exact speed for 9:59;
+    - 4K, uploaded to Google Drive;
+    - rebuilding Sanchi's clip;
+    - the public copy.
+  - Watched the final video, tried the dashboard filter on the hosted app, and looked at the public repository.
+

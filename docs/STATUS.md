@@ -17,10 +17,10 @@ Each person edits **only their own section**, which keeps merge conflicts away. 
 - **Updated:** 2026-11-18
 
 ## Mahad (was C)
-- **Now:** Code complete and published. 38 retailers (98,046 stock-days); the stream matches the direct computation and the batch answer key on all 2,280 windows, locally and on the SFU cluster; the Spark MLlib big-move model scores live (ROC-AUC 0.69 on 2024–2025). One Streamlit dashboard, on a laptop and hosted at https://calendar-effects.streamlit.app, with Replay (any years), Event history & forecast and a live feed; live runs from a laptop (`scripts/demo_live.sh`) or from GitHub's servers (the cloud streamer, decision 0015). Docs site https://calendar-effects.mintlify.app with a *Run it* page (`docs/running.md`); dataset, model and Space in the `calendar-effects` Hugging Face organisation; results pack in `docs/results/`. Decisions 0001–0015 agreed.
-- **Next:** the demo video with the hosted dashboard and the cloud streamer; tag `final` when the report and video are submitted.
-- **Blocked on:** nothing. Teammates: run `scripts/install_git_hooks.sh` once and `gh auth login`; Sanchi and Areej, accept the GitHub organisation invitations; everyone, join the Hugging Face organisation.
-- **Updated:** 2026-11-26
+- **Now:** Code complete, and the final video is rendered: `project/video/Calendar Effects - final.mp4` (9:58.9, 4K, captions burned in), waiting for the team's review. "Retailer to follow" on the dashboard now filters the whole page. A public read-only copy of the code is at https://github.com/Calendar-Effects/Calendar-Effects, without prices or history (decision 0016). Decisions 0001–0016 agreed.
+- **Next:** upload the video to Google Drive and submit the link with the report; add the video link to the README; tag `final` when the report and video are submitted.
+- **Blocked on:** the team's review of the video and a licence for the public copy. Teammates: run `scripts/install_git_hooks.sh` once more after `/sync`.
+- **Updated:** 2026-12-05
 
 ## Areej (was D)
 - **Now:** Batch event study (#2) and answer key (#8) done: `python3 src/eventstudy/car.py` writes `data/results/batch_event_car.parquet` (contract `batch_event_car`, same columns as `stream_event_car`); its 600 CARs match the streaming logic to ~1e-15. `python3 src/eventstudy/stats.py` writes the significance and trend tables.
