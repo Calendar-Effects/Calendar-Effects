@@ -1,0 +1,33 @@
+%% Calendar Effects · 2 of 8 · What is studied, and the rules every script follows.
+%% Paste into Miro: Creation bar > Diagram > Build with code.
+flowchart LR
+  subgraph CONFIG["config/ · WHAT is studied · hand-edited CSV registries (decisions 0003, 0005)"]
+    retailers["retailers.csv<br/>one row per stock: ticker, company,<br/>country, retailer_type online or store, in_scope<br/>38 in scope: 7 online, 31 store<br/>e.g. AMZN WMT TGT COST LOW TJX KR"]
+    etypes["event_types.csv<br/>one row per kind of event + a DATE RULE<br/>fixed:10-31 = same day every year<br/>nth_weekday:11:thu:4 = 4th Thursday of Nov<br/>offset:us_thanksgiving:+1 = day after another event<br/>listed = look the dates up"]
+    edates["event_dates.csv<br/>dates for listed events with a source<br/>Prime Day, Chinese New Year"]
+    wiki["wiki_articles.csv<br/>Wikipedia title per ticker<br/>2 titles when an article was renamed"]
+    series["retail_series.csv<br/>FRED code to category, e.g. RSXFS = all retail"]
+  end
+
+  subgraph COMMON["src/common/ · HOW it is studied · imported by every script"]
+    study["study.py · the numbers, defined once<br/>STUDY_START/END 2016–2025 · MARKET_TICKER SPY<br/>EVENT_WINDOW −5..+5 trading days<br/>ESTIMATION_DAYS 120 · ESTIMATION_GAP_DAYS 10<br/>ABNORMAL_RETURN_Z 1.96 · ATTENTION_SPIKE_Z 3.0<br/>CONFIDENCE 0.95"]
+    settings["settings.py · WHERE things are<br/>raw/ clean/ data/ checkpoints/ paths<br/>clean_path name · KAFKA_BOOTSTRAP servers"]
+    contracts["contracts.py · the DATA CONTRACTS in code<br/>CONTRACTS: exact columns and types of 15 tables<br/>load_retailers, load_event_types... read config/<br/>expand_events: date rules to real dates<br/>require_contract: refuse to save a wrong table<br/>spark_schema: the same contract for Spark"]
+  end
+
+  doc["docs/data-contracts.md<br/>the same contracts in words<br/>a test fails if doc and code disagree"]
+  agents["AGENTS.md rules 1–11<br/>e.g. contracts are law · all times UTC<br/>no look-ahead · never type a value twice"]
+
+  events[("events table, made in memory<br/>every occurrence of every in-scope event<br/>e.g. black_friday 2024-11-29<br/>never saved, so never out of date")]
+
+  etypes --> contracts
+  edates --> contracts
+  retailers --> contracts
+  wiki --> contracts
+  series --> contracts
+  contracts -->|expand_events| events
+  doc <-->|kept in sync by tests/test_contracts.py| contracts
+  agents --> COMMON
+  events --> users["Used by: join_master.py, the streaming job,<br/>the batch study, the checks"]
+  study --> users
+  settings --> users

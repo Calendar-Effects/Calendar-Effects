@@ -1,0 +1,73 @@
+%% Calendar Effects · Guide 11 · The big-move model and the live dashboard · goes next to diagram 11-ml-and-dashboard.mmd
+%% Miro: paste onto a board, or Creation bar > Diagram > Build with code. Read top to bottom.
+flowchart TB
+  T["GUIDE 11 · THE BIG-MOVE MODEL AND THE DASHBOARD<br/>src/ml/ · src/dashboard/ · decisions 0007, 0008"]
+
+  subgraph S1["1 · THE QUESTION"]
+    direction TB
+    q1["WILL TOMORROW BE A BIG MOVE?<br/>for each retailer, from what<br/>the stream knows today"]
+    q2["BIG MOVE<br/>tomorrow's |z_ar| ≥ 1.96<br/>= tomorrow's daily alert"]
+    q3["WHY NOT DIRECTION?<br/>up or down is close to a coin toss<br/>a big move either way is predictable"]
+  end
+
+  subgraph S2["2 · WORDS"]
+    direction TB
+    w1["MLlib<br/>Spark's machine-learning library<br/>runs on the cluster"]
+    w2["PIPELINE<br/>assemble features → scale → model<br/>saved and loaded as one object"]
+    w3["GRADIENT-BOOSTED TREES<br/>many small decision trees,<br/>each fixing the last one's errors"]
+    w4["ROC-AUC<br/>chance a big-move day ranks above<br/>a quiet day · 0.5 = chance"]
+    w5["PR-AUC<br/>precision across recall levels<br/>compare with the base rate"]
+  end
+
+  subgraph S3["3 · DOING IT HONESTLY"]
+    direction TB
+    h1["TIME SPLIT<br/>never random rows: the model<br/>is tested on later days only"]
+    h2["PURGED<br/>a row whose tomorrow falls<br/>in the next period is dropped"]
+    h3["CLASS WEIGHTS<br/>big moves are 5% of days<br/>so each class counts equally"]
+    h4["SAME FEATURES LIVE<br/>one function for training<br/>and for scoring"]
+  end
+
+  subgraph S4["4 · RESULTS · test years 2024–2025 · 18,696 stock-days"]
+    direction TB
+    r1["TREES · ROC-AUC 0.69<br/>top 5% flagged: 21.5% are big moves<br/>4.1× the 5.2% base rate"]
+    r2["BASELINE · today's |z_ar|<br/>ROC-AUC 0.58 · 2.4× lift"]
+    r3["WITHOUT ATTENTION<br/>same score: Wikipedia adds<br/>nothing to this model"]
+    r4["WHAT MATTERS<br/>month · volume · market move<br/>volatility · days to an event"]
+  end
+
+  subgraph S5["5 · THE DASHBOARD"]
+    direction TB
+    d1["streamlit run<br/>src/dashboard/app.py<br/>→ localhost:8501"]
+    d2["READS SAFELY<br/>only batches with _SUCCESS<br/>each batch cached once"]
+    d3["SHOWS<br/>today's alerts · watchlist<br/>closing event CARs · charts"]
+    d4["FOR THE DEMO<br/>job without --once replays<br/>one file every 5 seconds"]
+  end
+
+  subgraph S6["6 · SAY IT CAREFULLY"]
+    direction TB
+    c1["0.69 IS A RANKING EDGE<br/>not a trading strategy"]
+    c2["CLUSTER<br/>a Spark 4 model may not load in 3.5<br/>retrain there with spark-submit"]
+  end
+
+  T --> S1 --> S2 --> S3 --> S4 --> S5 --> S6
+
+  classDef head fill:#2C2C2A,stroke:#2C2C2A,color:#FFFFFF
+  classDef idea fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef step fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef win fill:#EAF3DE,stroke:#3B6D11,color:#27500A
+  classDef warn fill:#FAECE7,stroke:#993C1D,color:#712B13
+  classDef ask fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  class T head
+  class q1,q2,q3 ask
+  class w1,w2,w3,w4,w5 idea
+  class h1,h2,h3,h4 step
+  class r1,r2,r4 win
+  class r3 warn
+  class d1,d2,d3,d4 step
+  class c1,c2 warn
+  style S1 fill:#FFFFFF,stroke:#B4B2A9
+  style S2 fill:#FFFFFF,stroke:#B4B2A9
+  style S3 fill:#FFFFFF,stroke:#B4B2A9
+  style S4 fill:#FFFFFF,stroke:#B4B2A9
+  style S5 fill:#FFFFFF,stroke:#B4B2A9
+  style S6 fill:#FFFFFF,stroke:#B4B2A9

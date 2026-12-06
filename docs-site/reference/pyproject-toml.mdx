@@ -1,0 +1,35 @@
+---
+title: "pyproject.toml"
+sidebarTitle: "pyproject.toml"
+description: "Makes src/ an installable package, so `import common` works from any script and any folder. requirements.txt installs it (the `-e .` line); dependencies are pinned there."
+---
+
+`pyproject.toml` · chapter [Orientation](/tour/01-orientation), file 5 · 18 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/pyproject.toml)
+
+## What it does
+
+Makes src/ an installable package, so `import common` works from any script and any
+folder. requirements.txt installs it (the `-e .` line); dependencies are pinned there.
+
+## Source
+
+```toml title="pyproject.toml" lines expandable
+# Makes src/ an installable package, so `import common` works from any script and any
+# folder. requirements.txt installs it (the `-e .` line); dependencies are pinned there.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calendar-effects"
+version = "0.1.0"
+description = "How holidays and shopping events move retail stocks, in real time (CMPT 732)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+```

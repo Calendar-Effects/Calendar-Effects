@@ -1,0 +1,70 @@
+%% Calendar Effects · Guide 12 · Hosting, publishing and the live demo · goes next to diagram 12-hosting-and-live-demo.mmd
+%% Miro: paste onto a board, or Creation bar > Diagram > Build with code. Read top to bottom.
+flowchart TB
+  T["GUIDE 12 · HOSTING, PUBLISHING AND THE LIVE DEMO<br/>src/hosting/ · hosting/ · scripts/ · decisions 0010, 0011, 0013, 0014, 0015"]
+
+  subgraph S1["1 · THE PROBLEMS"]
+    direction TB
+    p1["A HOSTED APP CANNOT SEE A LAPTOP<br/>the job writes to data/stream/<br/>on one computer"]
+    p2["A DEMO SHOULD NOT NEED A LAPTOP<br/>no Java, no Spark, no open terminal"]
+    p3["FREE HOSTS READ GITHUB.COM ONLY<br/>Streamlit Cloud and Mintlify cannot<br/>read github.sfu.ca"]
+    p4["PRICES ARE NOT OURS TO PUBLISH<br/>Yahoo's terms"]
+  end
+
+  subgraph S2["2 · WORDS"]
+    direction TB
+    w1["LIVE FEED<br/>the micro-batches a running job<br/>publishes online, as it goes"]
+    w2["RUN<br/>one streaming job's output<br/>run_id, who started it, how far it got"]
+    w3["GITHUB ACTIONS WORKFLOW<br/>a script GitHub runs on a fresh machine<br/>started with a button"]
+    w4["ACTIONS CACHE<br/>files a workflow saves<br/>for its next run"]
+  end
+
+  subgraph S3["3 · A LIVE RUN"]
+    direction TB
+    r1["START<br/>scripts/demo_live.sh on a laptop<br/>or Run workflow on GitHub"]
+    r2["PUBLISH<br/>job.py --publish-live: every 15 s<br/>the finished batches go to the live feed"]
+    r3["ONE AT A TIME<br/>a new run waits while another is live<br/>takes_over() in live.py"]
+    r4["END<br/>Ctrl-C or Cancel run: stopped, can resume<br/>data ran out: complete<br/>quiet for 2 minutes: went quiet"]
+  end
+
+  subgraph S4["4 · COPIES ON GITHUB.COM"]
+    direction TB
+    c1["THE HOOKS MAKE THEM<br/>after each commit or pull on main:<br/>docs, dashboard, live-stream"]
+    c2["ONLY WHAT EACH NEEDS<br/>docs-site/ · the app and its code<br/>· the demo and its data"]
+    c3["A WEBSITE MERGE WAITS<br/>a pull request merged on github.sfu.ca<br/>arrives with the next pull or commit"]
+  end
+
+  subgraph S5["5 · WHAT IS NEVER PUBLIC"]
+    direction TB
+    n1["PRICE COLUMNS<br/>ret · mkt_ret · vol_ratio · timestamp_utc<br/>dropped before any upload"]
+    n2["THE DEMO'S DATA<br/>clean/master.parquet and the cache<br/>only in the private live-stream repo"]
+    n3["THE RECORDING IS STATISTICS<br/>abnormal returns, z-scores, CARs, views"]
+  end
+
+  subgraph S6["6 · SAY IT CAREFULLY"]
+    direction TB
+    k1["LIVE PROCESSING, OLD DATA<br/>a replay of 2016–2025<br/>not today's market"]
+    k2["THE LAST DAY IS 17 DEC 2025<br/>the 7-day watermark holds the last days:<br/>nothing newer arrives to release them"]
+    k3["FREE PLANS<br/>the app sleeps after 12 h without visitors<br/>private Actions: $12 a month, about 2,000 minutes"]
+  end
+
+  T --> S1 --> S2 --> S3 --> S4 --> S5 --> S6
+
+  classDef head fill:#2C2C2A,stroke:#2C2C2A,color:#FFFFFF
+  classDef idea fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef step fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef warn fill:#FAECE7,stroke:#993C1D,color:#712B13
+  classDef ask fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  class T head
+  class p1,p2,p3,p4 ask
+  class w1,w2,w3,w4 idea
+  class r1,r2,r3,r4 step
+  class c1,c2,c3 step
+  class n1,n2,n3 warn
+  class k1,k2,k3 warn
+  style S1 fill:#FFFFFF,stroke:#B4B2A9
+  style S2 fill:#FFFFFF,stroke:#B4B2A9
+  style S3 fill:#FFFFFF,stroke:#B4B2A9
+  style S4 fill:#FFFFFF,stroke:#B4B2A9
+  style S5 fill:#FFFFFF,stroke:#B4B2A9
+  style S6 fill:#FFFFFF,stroke:#B4B2A9

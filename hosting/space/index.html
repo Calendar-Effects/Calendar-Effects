@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar Effects</title>
+  <meta name="description" content="Retail stocks and Wikipedia attention around shopping events: the Calendar Effects dashboard (Kafka, Spark Structured Streaming, an event study and a Spark MLlib model).">
+  <style>
+    /* The Space embeds the hosted Streamlit dashboard (decision 0013): one app, on a laptop and here. */
+    :root { color-scheme: light dark; --bg: #fcfcfb; --ink: #52514e; --line: rgba(11, 11, 11, 0.10); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1a1a19; --ink: #c3c2b7; --line: rgba(255, 255, 255, 0.10); } }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+                 font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .bar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center;
+           padding: 6px 16px; border-bottom: 1px solid var(--line); }
+    a { color: #2a78d6; }
+    iframe { display: block; width: 100%; height: calc(100% - 33px); border: 0; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <span>Calendar Effects dashboard. If it says it is asleep, press the button to wake it (about 30 seconds).</span>
+    <span><a href="https://calendar-effects.streamlit.app" target="_blank" rel="noopener">Open full screen</a> ·
+      <a href="https://calendar-effects.mintlify.app" target="_blank" rel="noopener">Docs</a></span>
+  </div>
+  <iframe src="https://calendar-effects.streamlit.app/?embed=true&embed_options=show_toolbar"
+          title="Calendar Effects dashboard" allow="clipboard-write"></iframe>
+</body>
+</html>

@@ -1,0 +1,42 @@
+%% Calendar Effects · 3 of 8 · ETL: Extract (download), Transform (clean), Load (save).
+%% Paste into Miro: Creation bar > Diagram > Build with code.
+flowchart LR
+  subgraph PRICES["Stock prices · Mahad"]
+    yahoo(["Yahoo Finance<br/>via the yfinance library"])
+    pdl["etl/prices_download.py<br/>39 tickers = 38 retailers + SPY<br/>daily, split-adjusted close<br/>skips files already downloaded"]
+    praw[/"raw/prices/TICKER.csv<br/>never committed"/]
+    pcl["etl/prices_clean.py · PySpark<br/>ret = today's price / yesterday's − 1<br/>vol_ratio = volume / average of the 20 days before<br/>a Window over each ticker, sorted by date"]
+    prices[("clean/prices.parquet<br/>ticker, date, adj_close, volume, ret, vol_ratio<br/>98,046 rows = 39 × 2,514 trading days")]
+  end
+
+  subgraph VIEWS["Wikipedia attention · Sanchi"]
+    wm(["Wikimedia Pageviews REST API<br/>real users only, no bots"])
+    vdl["etl/pageviews_download.py<br/>daily views per article"]
+    vraw[/"raw/wiki/ARTICLE.json"/]
+    vcl["etl/pageviews_clean.py · PySpark + pandas<br/>adds renamed titles together<br/>e.g. Amazon.com + Amazon_(company)<br/>days with no data become 0"]
+    views[("clean/pageviews.parquet<br/>article, ticker, date, views<br/>every day 2016–2025")]
+  end
+
+  subgraph RETAIL["Retail sales · Areej"]
+    fred(["FRED, US Census data<br/>downloaded by hand"])
+    rraw[/"raw/census/CODE.csv"/]
+    rcl["etl/retail_clean.py · pandas<br/>mom_change = change from last month<br/>release_date ≈ 15th of next month"]
+    retail[("clean/retail_sales.parquet<br/>category, month, sales, mom_change, release_date<br/>used by the charts, not streamed")]
+  end
+
+  subgraph EVENTS["Event calendar · Anushiya"]
+    cal["config/event_types.csv + event_dates.csv"]
+    exp["expand_events() in src/common/contracts.py<br/>turns rules into dates, e.g. Black Friday 2024 = 2024-11-29<br/>etl/build_events.py saves a copy only for browsing"]
+  end
+
+  join["etl/join_master.py · Sanchi<br/>start from prices, one row per stock per trading day<br/>+ views of that stock that day<br/>+ event_type if an event falls on that trading day<br/>+ country and retailer_type from config/retailers.csv<br/>checks the master contract before saving"]
+  master[("clean/master.parquet<br/>ticker, date, adj_close, volume, ret, vol_ratio,<br/>views, event_type, country, retailer_type<br/>98,046 rows · this is what Kafka replays")]
+
+  yahoo --> pdl --> praw --> pcl --> prices
+  wm --> vdl --> vraw --> vcl --> views
+  fred --> rraw --> rcl --> retail
+  cal --> exp
+  prices --> join
+  views --> join
+  exp --> join
+  join --> master

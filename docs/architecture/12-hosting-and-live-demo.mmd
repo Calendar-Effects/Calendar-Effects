@@ -1,0 +1,50 @@
+%% Calendar Effects · 12 · Hosting, publishing and the live demo · Mahad · decisions 0010, 0011, 0013, 0014, 0015.
+%% Paste into Miro: Creation bar > Diagram > Build with code.
+flowchart LR
+  sfu[("github.sfu.ca · aba395/Calendar-Effects<br/>the team repository, the only source")]
+  hook["git post-commit hook, on main<br/>scripts/install_git_hooks.sh, once per person<br/>needs gh auth login"]
+
+  subgraph GH["github.com · the Calendar-Effects organisation"]
+    docsrepo["docs · private<br/>docs-site/ only<br/>scripts/sync_docs_site.sh"]
+    dashrepo["dashboard · public<br/>the app, the code it imports, config/,<br/>the recording · scripts/sync_dashboard_app.sh"]
+    copy["live-stream · private · branch project<br/>what the demo needs, clean/master.parquet included<br/>scripts/sync_live_stream.sh"]
+    cloud["live-stream · Actions · Live stream workflow<br/>Run workflow: start or resume · Cancel run stops<br/>stops by itself when the data runs out"]
+    cache[("Actions cache<br/>checkpoint + outputs of the last run<br/>so resume carries the same run on")]
+  end
+
+  laptop["A laptop<br/>scripts/demo_live.sh<br/>Ctrl-C stops · --resume carries on"]
+  job["src/streaming/job.py --publish-live<br/>a micro-batch every 5 s<br/>--stop-when-idle at the end"]
+  live["src/hosting/live.py · LivePublisher<br/>every 15 s, one upload<br/>drops price columns: NOT_PUBLISHED<br/>a new run waits while another is live"]
+
+  subgraph HF["Hugging Face · the calendar-effects organisation"]
+    feed[("live-feed dataset<br/>current.json: run, by, batches, reached,<br/>finished, complete<br/>runs/run_id/batch_id=N")]
+    data[("calendar-effects dataset<br/>big-move-model model<br/>publish_hf.py --upload")]
+    space["dashboard Space · static page<br/>embeds the hosted app"]
+  end
+
+  snapshot[("hosting/snapshot/ · committed<br/>replay.json + replay_rows.parquet<br/>events.json · meta.json<br/>src/hosting/snapshot.py")]
+  app["Hosted dashboard · Streamlit Community Cloud<br/>calendar-effects.streamlit.app<br/>mirror(): new files only, _SUCCESS last"]
+  views["Live stream · Replay any years<br/>Event history & forecast · About"]
+  mint["Mintlify<br/>calendar-effects.mintlify.app"]
+
+  sfu --> hook
+  hook --> docsrepo --> mint
+  hook --> dashrepo --> app
+  hook --> copy --> cloud
+  cloud -.- cache
+  snapshot --> dashrepo
+  laptop --> job
+  cloud --> job
+  job --> live --> feed --> app
+  app --> views
+  space -.-> app
+  sfu -.-> data
+
+  classDef src fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef run fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef pub fill:#EAF3DE,stroke:#3B6D11,color:#27500A
+  classDef priv fill:#FAECE7,stroke:#993C1D,color:#712B13
+  class sfu,hook,snapshot src
+  class laptop,job,live,cloud run
+  class dashrepo,feed,data,space,app,views,mint pub
+  class docsrepo,copy,cache priv

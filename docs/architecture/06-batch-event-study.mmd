@@ -1,0 +1,51 @@
+%% Calendar Effects · 6 of 8 · The batch event study (src/eventstudy/) · Areej.
+%% Paste into Miro: Creation bar > Diagram > Build with code.
+flowchart TB
+  master[("clean/master.parquet<br/>all 10 years at once")]
+  calendar["expand_events()<br/>every event occurrence 2016–2025"]
+
+  subgraph CAR["src/eventstudy/car.py · the ANSWER KEY · numpy on whole arrays, written apart from the stream"]
+    est["1 · ESTIMATION WINDOW · days −125..−6<br/>120 trading days BEFORE the event window<br/>no look-ahead: the event never leaks into normal"]
+    mm["2 · MARKET MODEL by OLS, ordinary least squares<br/>ret_stock = alpha + beta × ret_SPY + error<br/>beta: how much the stock usually follows the market"]
+    ar["3 · ABNORMAL RETURN on each day −5..+5<br/>AR = actual return − what the model expected"]
+    carsum["4 · CAR, cumulative abnormal return = sum of the 11 ARs<br/>CAR 0.03 = the stock beat its normal by about 3%<br/>car_z = CAR / (ar_sd × √n_days)"]
+    attn["5 · attention scored exactly like the stream<br/>max_z_views, n_spike_days"]
+  end
+  out[("data/results/batch_event_car.parquet<br/>2,280 rows = 38 retailers × 60 event occurrences<br/>same 15 columns as the stream's event_car, decision 0006")]
+
+  subgraph STATS["src/eventstudy/stats.py · is it real or luck? · uses scipy"]
+    t["t-test · is the mean CAR different from 0?<br/>assumes every window is independent"]
+    w["Wilcoxon signed-rank · the same without assuming a bell curve<br/>a few extreme CARs cannot drive it alone"]
+    bmp["BMP-style test · a t-test on car_z<br/>so a jumpy stock counts the same as a calm one"]
+    cl["CLUSTERED by event date · the MAIN test<br/>38 retailers share each Black Friday, so they move together<br/>each event date counts once, not 38 times"]
+    grp["groups: all, online, store, online minus store"]
+    trend["trend: mean CAR of each year regressed on the year<br/>is the effect growing or shrinking?"]
+  end
+  summary[("batch_car_summary.csv<br/>per event and group: mean, median,<br/>95% clustered CI, p_t, p_wilcoxon, p_bmp, p_clustered")]
+  trendcsv[("batch_car_trend.csv<br/>slope per year, CI, p_value")]
+
+  subgraph CHARTS["src/eventstudy/charts.py · the report's 5 charts · data/results/charts/"]
+    c1["car_path.png · average CAR day −5 to +5 per event"]
+    c2["car_by_event.png · mean CAR per event + 95% CI"]
+    c3["online_vs_store.png · the same, split by retailer type"]
+    c4["car_over_years.png · each year's mean CAR per event"]
+    c5["attention_vs_returns.png · spikes vs CAR, one dot per window"]
+  end
+
+  master --> est
+  calendar --> est
+  est --> mm --> ar --> carsum --> out
+  attn --> out
+  out --> t
+  out --> w
+  out --> bmp
+  out --> cl
+  grp -.-> cl
+  t --> summary
+  w --> summary
+  bmp --> summary
+  cl --> summary
+  out --> trend --> trendcsv
+  summary --> CHARTS
+  trendcsv --> CHARTS
+  out --> CHARTS

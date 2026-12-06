@@ -1,0 +1,26 @@
+---
+title: "hosting/streamlit/README.md"
+sidebarTitle: "README.md"
+description: "Calendar Effects dashboard (hosted copy)"
+---
+
+`hosting/streamlit/README.md` · chapter [The dashboard and publishing](/tour/09-dashboards-and-publishing), file 12 · 10 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/hosting/streamlit/README.md)
+
+## What it does
+
+The full text is below.
+
+## Source
+
+```markdown title="hosting/streamlit/README.md" lines expandable
+# Calendar Effects dashboard (hosted copy)
+
+This repository is generated: `scripts/sync_dashboard_app.sh` in the main Calendar Effects repository
+copies the dashboard and the code it needs here after every commit, and Streamlit Community Cloud
+redeploys it. Do not edit it here.
+
+- App: `src/dashboard/app.py` (the same file teammates run with `streamlit run src/dashboard/app.py`)
+- Recorded stream and event history: `hosting/snapshot/` (derived statistics only, no prices)
+- Live runs: the streaming job publishes them with `--publish-live` (`scripts/demo_live.sh`, or the cloud streamer on GitHub Actions); the app reads them from Hugging Face
+- Docs: https://calendar-effects.mintlify.app
+```

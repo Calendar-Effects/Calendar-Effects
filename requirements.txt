@@ -1,0 +1,21 @@
+# Everything the pipeline needs: python3 -m pip install -r requirements.txt
+# (tests also need requirements-dev.txt)
+pyspark==4.0.4
+# PySpark 4.0 predates pandas 3; stay on 2.x
+pandas>=2.2,<3
+# pyarrow 21+ turns the int fields of Spark's streaming state into floats,
+# which crashes applyInPandasWithState in PySpark 4.0.4
+pyarrow>=15,<21
+yfinance
+requests
+kafka-python
+# Significance tests in the batch event study (src/eventstudy/stats.py)
+scipy
+# Report charts (src/eventstudy/charts.py)
+matplotlib
+# The live alerts dashboard (src/dashboard/app.py)
+streamlit
+# Publishing the dataset, model and dashboard on Hugging Face (src/hosting/publish_hf.py)
+huggingface_hub
+# This repo's own code (src/common, src/streaming, ...), so `import common` works anywhere
+-e .

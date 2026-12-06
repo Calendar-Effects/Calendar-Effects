@@ -1,0 +1,52 @@
+---
+title: ".gitignore"
+sidebarTitle: ".gitignore"
+description: "Data and outputs: never commit"
+---
+
+`.gitignore` · chapter [Tests and team tooling](/tour/10-tests-and-tooling), file 17 · 36 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/.gitignore)
+
+## What it does
+
+Data and outputs: never commit
+
+## Source
+
+```text title=".gitignore" lines expandable
+# Data and outputs: never commit
+data/
+raw/
+checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+*.parquet
+*.crc
+
+# ...except the small clean tables the ETL guide shares with the team
+!clean/*.parquet
+# ...and the dashboard's recording (derived statistics, decision 0013)
+!hosting/snapshot/*.parquet
+
+# Secrets
+.env
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS and editors
+.DS_Store
+.idea/
+
+# Claude Code: personal files (shared ones live in .claude/ and are committed)
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/agent-memory-local/
+```

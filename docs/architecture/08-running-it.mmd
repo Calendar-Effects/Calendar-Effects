@@ -1,0 +1,22 @@
+%% Calendar Effects · 8 · How to run it: on a laptop, or on the SFU cluster. Every command, in order: docs/running.md.
+%% Paste into Miro: Creation bar > Diagram > Build with code.
+flowchart TB
+  subgraph LAPTOP["On a laptop · one command"]
+    setup["Setup once<br/>python3 -m venv .venv · source .venv/bin/activate<br/>pip install -r requirements.txt<br/>Spark 4 needs Java 17 or 21, not 26<br/>pyarrow is pinned below 21 for PySpark 4.0"]
+    runall["./run_everything.sh --skip-etl<br/>Python and Java · ETL skipped · etl/join_master.py<br/>replay to files + streaming job · check_streaming.py<br/>batch study · compare_stream_batch.py · train the model<br/>about 20 minutes, ends with PASSED"]
+    batchrun["Then refresh and publish<br/>python3 src/hosting/snapshot.py · scripts/export_results.py<br/>commit and push: hooks copy to github.com<br/>python3 src/hosting/publish_hf.py --upload"]
+    demo["Live demo · diagram 12<br/>scripts/demo_live.sh on a laptop<br/>or the cloud streamer on GitHub Actions"]
+    localkafka["Optional: a local Kafka broker<br/>brew install kafka · see the handoff<br/>docs/handoffs/2026-11-17-mahad-kafka-test.md"]
+  end
+
+  subgraph CLUSTER["On the SFU cluster · ssh cluster.cs.sfu.ca, port 24 · VPN off campus"]
+    gateway["Gateway node · ~/Calendar-Effects<br/>export PYTHONPATH=src<br/>its python3 has kafka-python, not pyspark"]
+    prod["python3 scripts/create_topics.py<br/>python3 src/producers/replay_master.py<br/>sends to the course Kafka node1.local, node2.local"]
+    submit["spark-submit --packages<br/>org.apache.spark:spark-sql-kafka-0-10_2.13:3.5.8<br/>src/streaming/job.py --source kafka<br/>--out and --checkpoint are HDFS paths"]
+    yarn["YARN runs the job on the cluster's workers<br/>Spark 3.5.8, Scala 2.13, Java 17"]
+    get["hdfs dfs -get the output<br/>then the same two checks"]
+  end
+
+  setup --> runall --> batchrun --> demo
+  localkafka -.-> runall
+  gateway --> prod --> submit --> yarn --> get

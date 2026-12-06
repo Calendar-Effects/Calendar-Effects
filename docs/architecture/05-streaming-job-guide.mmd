@@ -1,0 +1,71 @@
+%% Calendar Effects · Guide 5 · The ideas inside the streaming job · goes next to diagram 05-streaming-job.mmd
+%% Miro: paste onto a board, or Creation bar > Diagram > Build with code. Read top to bottom.
+flowchart TB
+  T["GUIDE 5 · INSIDE THE STREAMING JOB<br/>src/streaming/job.py + signals.py · decision 0004"]
+
+  subgraph S1["1 · SPARK IDEAS"]
+    direction TB
+    s1["STRUCTURED STREAMING<br/>one query that Spark reruns<br/>on each batch of new data"]
+    s2["MICRO-BATCH<br/>at most 390 messages<br/>= 10 days × 39 stocks"]
+    s3["TRIGGER<br/>--once: process and stop<br/>otherwise check every 5 s"]
+  end
+
+  subgraph S2["2 · TIME"]
+    direction TB
+    t1["EVENT TIME<br/>the day the data is about<br/>not when it arrived"]
+    t2["WATERMARK · 7 DAYS<br/>newest day seen − 7 days<br/>anything older is dropped"]
+    t3["EXAMPLE<br/>newest 2024-11-29<br/>→ drop before 2024-11-22"]
+  end
+
+  subgraph S3["3 · JOINING AND REMEMBERING"]
+    direction TB
+    j1["JOIN WITH SPY<br/>adds the market's return<br/>for the same day"]
+    j2["STATE<br/>each stock's memory<br/>between micro-batches"]
+    j3["PENDING<br/>rows wait for the watermark<br/>→ handled in date order"]
+    j4["TIMEOUT<br/>a moving watermark wakes a stock<br/>even with no new rows"]
+  end
+
+  subgraph S4["4 · EVERY DAY · the alerts"]
+    direction LR
+    d1["MARKET MODEL<br/>OLS on 120 days<br/>ending 10 days back"] --> d2["ABNORMAL RETURN<br/>ret − alpha − beta × mkt"] --> d3["ALERT<br/>z beyond ±1.96"]
+    d4["ATTENTION BASELINE<br/>views over 28 days<br/>ending 10 days back"] --> d5["SPIKE<br/>views z ≥ 3"]
+  end
+
+  subgraph S5["5 · EVERY EVENT · the CAR"]
+    direction LR
+    e1["DAY 0<br/>first trading day<br/>on or after the event"] --> e2["ONE MODEL<br/>days −125 to −6"] --> e3["COLLECT<br/>days −5 to +5"] --> e4["DAY +5<br/>CAR = sum of 11 ARs"]
+  end
+
+  subgraph S6["6 · WHY TWO MODELS?"]
+    direction TB
+    m1["ALERTS<br/>can't see a window coming<br/>→ model refreshed daily"]
+    m2["CARs<br/>must match the batch study<br/>→ one model per event"]
+  end
+
+  subgraph S7["7 · SAFETY"]
+    direction TB
+    f1["FAILFAST<br/>a broken message stops the job"]
+    f2["IDEMPOTENT<br/>a retried batch overwrites<br/>its own folder, never doubles"]
+    f3["CHECKPOINT<br/>a restart resumes where it stopped"]
+    f4["BOUNDED STATE<br/>130 days kept per stock"]
+  end
+
+  T --> S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7
+
+  classDef head fill:#2C2C2A,stroke:#2C2C2A,color:#FFFFFF
+  classDef idea fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef step fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef num fill:#FAEEDA,stroke:#854F0B,color:#633806
+  classDef win fill:#EAF3DE,stroke:#3B6D11,color:#27500A
+  class T head
+  class s1,s2,s3,t1,t2,j1,j2,j3,j4,m1,m2 idea
+  class t3 num
+  class d1,d2,d3,d4,d5,e1,e2,e3,e4 step
+  class f1,f2,f3,f4 win
+  style S1 fill:#FFFFFF,stroke:#B4B2A9
+  style S2 fill:#FFFFFF,stroke:#B4B2A9
+  style S3 fill:#FFFFFF,stroke:#B4B2A9
+  style S4 fill:#FFFFFF,stroke:#B4B2A9
+  style S5 fill:#FFFFFF,stroke:#B4B2A9
+  style S6 fill:#FFFFFF,stroke:#B4B2A9
+  style S7 fill:#FFFFFF,stroke:#B4B2A9

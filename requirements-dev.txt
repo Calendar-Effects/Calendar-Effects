@@ -1,0 +1,2 @@
+# Tools for running the tests locally: python3 -m pip install -r requirements-dev.txt
+pytest>=7

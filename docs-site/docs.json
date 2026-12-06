@@ -1,0 +1,281 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Calendar Effects",
+  "description": "A guided tour of the Calendar Effects codebase: Kafka, Spark Structured Streaming, an event study and a Spark MLlib model, read from start to finish.",
+  "colors": {
+    "primary": "#2a78d6",
+    "light": "#3987e5",
+    "dark": "#1c5cab"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "index",
+              "run",
+              "results",
+              "ask"
+            ]
+          },
+          {
+            "group": "The tour",
+            "pages": [
+              "tour/01-orientation",
+              "tour/02-shared-rules",
+              "tour/03-building-a-row",
+              "tour/04-replaying",
+              "tour/05-streaming",
+              "tour/06-batch-study",
+              "tour/07-comparing",
+              "tour/08-machine-learning",
+              "tour/09-dashboards-and-publishing",
+              "tour/10-tests-and-tooling"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Code",
+        "groups": [
+          {
+            "group": "1. Orientation",
+            "pages": [
+              "reference/README-md",
+              "reference/run_everything-sh",
+              "reference/requirements-txt",
+              "reference/requirements-dev-txt",
+              "reference/pyproject-toml"
+            ]
+          },
+          {
+            "group": "2. Shared rules",
+            "pages": [
+              "reference/src/common/init",
+              "reference/src/common/study",
+              "reference/src/common/settings",
+              "reference/src/common/contracts",
+              "reference/config/event_types-csv",
+              "reference/config/event_dates-csv",
+              "reference/config/retailers-csv",
+              "reference/config/wiki_articles-csv",
+              "reference/config/retail_series-csv"
+            ]
+          },
+          {
+            "group": "3. Building a row",
+            "pages": [
+              "reference/etl/prices_download",
+              "reference/etl/prices_clean",
+              "reference/etl/pageviews_download",
+              "reference/etl/pageviews_clean",
+              "reference/etl/retail_clean",
+              "reference/etl/build_events",
+              "reference/etl/join_master"
+            ]
+          },
+          {
+            "group": "4. Replaying the data",
+            "pages": [
+              "reference/src/producers/replay_to_files",
+              "reference/scripts/create_topics",
+              "reference/src/producers/replay_master",
+              "reference/scripts/peek_topic"
+            ]
+          },
+          {
+            "group": "5. The streaming job",
+            "pages": [
+              "reference/src/streaming/init",
+              "reference/src/streaming/job",
+              "reference/src/streaming/signals",
+              "reference/scripts/check_streaming"
+            ]
+          },
+          {
+            "group": "6. The batch event study",
+            "pages": [
+              "reference/src/eventstudy/init",
+              "reference/src/eventstudy/car",
+              "reference/src/eventstudy/stats",
+              "reference/src/eventstudy/charts",
+              "reference/scripts/export_results"
+            ]
+          },
+          {
+            "group": "7. Comparing the answers",
+            "pages": [
+              "reference/src/streaming/compare",
+              "reference/scripts/compare_stream_batch"
+            ]
+          },
+          {
+            "group": "8. The big-move model",
+            "pages": [
+              "reference/src/ml/init",
+              "reference/src/ml/features",
+              "reference/src/ml/train"
+            ]
+          },
+          {
+            "group": "9. The dashboard and publishing",
+            "pages": [
+              "reference/src/dashboard/init",
+              "reference/src/dashboard/app",
+              "reference/src/dashboard/reloader",
+              "reference/src/hosting/init",
+              "reference/src/hosting/snapshot",
+              "reference/src/hosting/live",
+              "reference/scripts/demo_live-sh",
+              "reference/hosting/workflows/live-stream-yml",
+              "reference/hosting/live-stream/README-md",
+              "reference/hosting/streamlit/requirements-txt",
+              "reference/hosting/streamlit/config-toml",
+              "reference/hosting/streamlit/README-md",
+              "reference/hosting/space/index-html",
+              "reference/src/hosting/publish_hf",
+              "reference/hosting/cards/dataset-md",
+              "reference/hosting/cards/model-md",
+              "reference/hosting/cards/space-md"
+            ]
+          },
+          {
+            "group": "10. Tests and team tooling",
+            "pages": [
+              "reference/tests/test_contracts",
+              "reference/tests/test_config",
+              "reference/tests/test_event_calendar",
+              "reference/tests/test_expand_events",
+              "reference/tests/test_clean_files",
+              "reference/tests/test_no_hardcoding",
+              "reference/tests/test_streaming_signals",
+              "reference/tests/test_eventstudy",
+              "reference/tests/test_compare",
+              "reference/tests/test_ml_features",
+              "reference/tests/test_dashboard",
+              "reference/tests/test_hosting",
+              "reference/tests/test_docs_site",
+              "reference/tests/test_ai_usage",
+              "reference/tests/test_commit_hook",
+              "reference/pyrightconfig-json",
+              "reference/gitignore",
+              "reference/AGENTS-md",
+              "reference/CLAUDE-md",
+              "reference/claude/settings-json",
+              "reference/claude/hooks/session-brief-sh",
+              "reference/claude/hooks/pre-commit-tests-sh",
+              "reference/scripts/build_docs",
+              "reference/scripts/sync_docs_site-sh",
+              "reference/scripts/sync_dashboard_app-sh",
+              "reference/scripts/sync_live_stream-sh",
+              "reference/scripts/sync_public_repo-sh",
+              "reference/scripts/install_git_hooks-sh",
+              "reference/scripts/install_workflows-sh",
+              "reference/CITATION-cff"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Data and decisions",
+        "groups": [
+          {
+            "group": "Data",
+            "pages": [
+              "contracts"
+            ]
+          },
+          {
+            "group": "Decisions",
+            "pages": [
+              "decisions/0001-shared-repo-context-for-ai-assistants",
+              "decisions/0002-project-name-calendar-effects",
+              "decisions/0003-expandable-event-calendar",
+              "decisions/0004-streaming-job-design",
+              "decisions/0005-config-driven-pipeline",
+              "decisions/0006-batch-event-study-outputs",
+              "decisions/0007-big-move-model",
+              "decisions/0008-live-alerts-dashboard",
+              "decisions/0009-larger-retailer-universe",
+              "decisions/0010-publish-on-hugging-face",
+              "decisions/0011-docs-site-in-step-with-the-code",
+              "decisions/0012-scope-gdelt-and-retail-sales",
+              "decisions/0013-one-hosted-streamlit-dashboard",
+              "decisions/0014-team-homes-results-and-credit",
+              "decisions/0015-cloud-streamer-on-github-actions",
+              "decisions/0016-public-copy-of-the-code"
+            ]
+          },
+          {
+            "group": "Diagrams",
+            "pages": [
+              "diagrams/01-big-picture",
+              "diagrams/02-config-and-shared-rules",
+              "diagrams/03-etl",
+              "diagrams/04-kafka-replay",
+              "diagrams/05-streaming-job",
+              "diagrams/06-batch-event-study",
+              "diagrams/07-checks-and-guardrails",
+              "diagrams/08-running-it",
+              "diagrams/09-code-map",
+              "diagrams/09a-study-plan-and-qa-guide",
+              "diagrams/09b-choices-limits-ideas-guide",
+              "diagrams/10-glossary",
+              "diagrams/11-ml-and-dashboard",
+              "diagrams/12-hosting-and-live-demo"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Project log",
+        "groups": [
+          {
+            "group": "Status",
+            "pages": [
+              "log/status"
+            ]
+          },
+          {
+            "group": "Handoffs, newest first",
+            "pages": [
+              "log/2026-11-25-mahad-final-pass",
+              "log/2026-11-24-mahad-ml-scale-dashboard",
+              "log/2026-11-24-mahad-hugging-face",
+              "log/2026-11-24-mahad-docs-site",
+              "log/2026-11-18-sanchi-late-data-test",
+              "log/2026-11-18-mahad-cluster-kafka",
+              "log/2026-11-17-mahad-stream-vs-batch",
+              "log/2026-11-17-mahad-kafka-test",
+              "log/2026-11-16-mahad-streaming-job",
+              "log/2026-11-16-mahad-config-driven-pipeline"
+            ]
+          },
+          {
+            "group": "AI usage, per member",
+            "pages": [
+              "log/ai-usage-anushiya",
+              "log/ai-usage-areej",
+              "log/ai-usage-mahad",
+              "log/ai-usage-sanchi"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "claude",
+      "chatgpt",
+      "cursor",
+      "mcp"
+    ]
+  }
+}

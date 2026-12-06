@@ -1,0 +1,40 @@
+---
+title: "hosting/cards/space.md"
+sidebarTitle: "space.md"
+description: "A Hugging Face card template: its {placeholders} are filled in by src/hosting/publish_hf.py."
+---
+
+`hosting/cards/space.md` · chapter [The dashboard and publishing](/tour/09-dashboards-and-publishing), file 17 · 24 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/hosting/cards/space.md)
+
+## What it does
+
+A Hugging Face card template: its \{placeholders\} are filled in by src/hosting/publish_hf.py.
+
+## Source
+
+```markdown title="hosting/cards/space.md" lines expandable
+---
+title: Calendar Effects
+emoji: 📈
+colorFrom: blue
+colorTo: gray
+sdk: static
+app_file: index.html
+pinned: false
+short_description: Retail stocks and attention around shopping events
+datasets:
+- {dataset_repo}
+models:
+- {model_repo}
+---
+
+# Calendar Effects
+
+The Calendar Effects dashboard, embedded from {dashboard_url}: a Kafka and Spark Structured Streaming
+pipeline that watches {n_retailers} retail stocks and their Wikipedia attention around shopping events.
+It shows a live run when the streaming job publishes one, replays the recorded stream for any years (the model's test years by default), and
+shows each event's history with a trend forecast for {forecast_year}.
+
+Data: [{dataset_repo}](https://huggingface.co/datasets/{dataset_repo}) ·
+Model: [{model_repo}](https://huggingface.co/{model_repo})
+```

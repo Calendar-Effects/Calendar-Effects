@@ -1,0 +1,73 @@
+%% Calendar Effects · 1 of 8 · The big picture. Read docs/architecture/README.md alongside.
+%% Paste into Miro: Creation bar > Diagram > Build with code. Status as of 2026-11-24.
+flowchart TB
+  question(["THE QUESTION<br/>Do shopping events and holidays (Black Friday, Prime Day, Halloween...)<br/>make retail stocks move more than normal?<br/>And can a LIVE stream spot it as exactly as a careful BATCH study?"])
+
+  subgraph S1["1 · Decide what to study · config/ and src/common/ · diagram 2"]
+    cfg["config/ = the lists<br/>38 retailers, 6 events, Wikipedia titles, retail series<br/>Add a row to study something new, no code change"]
+    rules["src/common/ = the rule book<br/>study.py: years, windows, thresholds<br/>contracts.py: the exact columns of every table"]
+  end
+
+  subgraph S2["2 · Collect and clean the data · ETL in etl/ · diagram 3"]
+    dl["Download from the internet<br/>stock prices from Yahoo Finance<br/>page views from Wikipedia<br/>retail sales from FRED"]
+    cl["Clean each source into one tidy table<br/>saved as Parquet in clean/"]
+    master[("clean/master.parquet<br/>ONE row per stock per trading day, 2016–2025<br/>price, return, volume, views, event, labels<br/>98,046 rows")]
+  end
+
+  subgraph S3["3 · Pretend the past is happening live · Kafka · diagram 4"]
+    producer["Producer: replay_master.py<br/>sends master one trading day at a time,<br/>like a news ticker, oldest first"]
+    topic[["Kafka topic: calendar-effects-master<br/>a queue of JSON messages,<br/>one per stock per day"]]
+  end
+
+  subgraph S4["4 · Watch it live · Spark Structured Streaming · diagram 5"]
+    job["Streaming job: src/streaming/job.py<br/>reads the topic in small micro-batches<br/>and remembers each stock's history (state)"]
+    alerts[("Daily alerts · data/stream/signals<br/>was today's return abnormal?<br/>was today's attention a spike?")]
+    cars[("Event CARs · data/stream/event_car<br/>how much each stock beat normal<br/>in the 11 days around each event")]
+    preds[("Big-move watchlist · data/stream/predictions<br/>which retailers may move big tomorrow")]
+  end
+
+  subgraph S8["Learn and show · diagram 11"]
+    model["Big-move model · src/ml/train.py<br/>Spark MLlib, learns from the daily alerts<br/>top 5% flags hit 4× more often than chance"]
+    dash["Live dashboard · src/dashboard/app.py<br/>Streamlit: alerts, watchlist and CARs<br/>as the stream writes them"]
+  end
+
+  subgraph S5["5 · Work it out slowly · batch event study · diagram 6"]
+    answer["car.py: the same CARs from all the data at once<br/>= the ANSWER KEY"]
+    stats["stats.py: is the average real or luck?<br/>significance tests"]
+    charts["charts.py: 5 charts for the report"]
+  end
+
+  compare{"6 · Check · diagram 7<br/>stream vs answer key:<br/>2,280 of 2,280 event windows equal"}
+
+  subgraph S7["7 · Tell the story · Nov 23 – Dec 8"]
+    report["Report"]
+    video["Demo video"]
+  end
+
+  question --> S1
+  cfg --> dl
+  rules --> dl
+  dl --> cl --> master
+  master --> producer --> topic --> job
+  job --> alerts
+  job --> cars
+  alerts --> model -->|loaded by the job| job
+  job --> preds
+  alerts --> dash
+  cars --> dash
+  preds --> dash
+  dash --> video
+  master --> answer --> stats --> charts
+  cars --> compare
+  answer --> compare
+  compare --> report
+  charts --> report
+  alerts --> video
+  cars --> video
+
+  classDef done fill:#EAF3DE,stroke:#3B6D11,color:#27500A
+  classDef todo fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+  classDef ask fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  class cfg,rules,dl,cl,master,producer,topic,job,alerts,cars,preds,model,dash,answer,stats,charts,compare done
+  class report,video todo
+  class question ask

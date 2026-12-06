@@ -1,0 +1,32 @@
+$ python3 scripts/compare_stream_batch.py --stream data/stream
+
+stream: 2280 event windows (data/stream/event_car), last trading day 2025-12-17
+batch:  2280 event windows (data/results/batch_event_car.parquet)
+joined on ticker, event_type, event_date: 2280 in both, 0 only in the stream, 0 only in the batch (0 still open in the stream)
+
+column           mismatches  largest difference (tolerance 1e-09)
+event_end_date            0  exact
+day0_date                 0  exact
+alpha                     0  1.32e-17
+beta                      0  2.22e-15
+ar_sd                     0  1.39e-17
+estimation_days           0  exact
+car                       0  1.67e-16
+car_z                     0  1.78e-15
+n_days                    0  exact
+n_abnormal_days           0  exact
+max_z_views               0  1.42e-14
+n_spike_days              0  exact
+
+same call |car_z| >= 1.96 (the alert threshold, not the report's clustered test) in 2242 of 2242 windows with a CAR (100.0%)
+
+                  windows  mean_car_stream  mean_car_batch  significant_stream  significant_batch
+event_type                                                                                       
+black_friday          380           0.0206          0.0206                  56                 56
+chinese_new_year      342          -0.0048         -0.0048                  12                 12
+cyber_monday          380           0.0197          0.0197                  68                 68
+halloween             380           0.0003          0.0003                  24                 24
+prime_day             380           0.0065          0.0065                  10                 10
+us_thanksgiving       380           0.0206          0.0206                  56                 56
+
+OK: the stream matches the batch answer key

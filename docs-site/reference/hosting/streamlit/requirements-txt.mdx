@@ -1,0 +1,26 @@
+---
+title: "hosting/streamlit/requirements.txt"
+sidebarTitle: "requirements.txt"
+description: "What the hosted dashboard installs on Streamlit Community Cloud (decision 0013). scripts/sync_dashboard_app.sh puts this file at the root of the dashboard's repository."
+---
+
+`hosting/streamlit/requirements.txt` · chapter [The dashboard and publishing](/tour/09-dashboards-and-publishing), file 10 · 9 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/hosting/streamlit/requirements.txt)
+
+## What it does
+
+What the hosted dashboard installs on Streamlit Community Cloud (decision 0013).
+scripts/sync_dashboard_app.sh puts this file at the root of the dashboard's repository.
+
+## Source
+
+```text title="hosting/streamlit/requirements.txt" lines expandable
+# What the hosted dashboard installs on Streamlit Community Cloud (decision 0013).
+# scripts/sync_dashboard_app.sh puts this file at the root of the dashboard's repository.
+streamlit
+altair
+pandas>=2.2,<3
+pyarrow
+huggingface_hub
+# The project's own code (src/common, src/dashboard, src/hosting), exactly as on a laptop
+-e .
+```

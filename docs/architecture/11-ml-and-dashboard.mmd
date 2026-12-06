@@ -1,0 +1,39 @@
+%% Calendar Effects · 11 · The big-move model (Spark MLlib) and the live dashboard · Mahad · decisions 0007, 0008.
+%% Paste into Miro: Creation bar > Diagram > Build with code.
+flowchart LR
+  signals[("data/stream/signals<br/>the stream's daily rows<br/>95,190 stock-days")]
+
+  subgraph FEAT["src/ml/features.py · the same features for training and live"]
+    f1["today's row<br/>|z_ar| · ar_sd · beta · |mkt_ret|<br/>z_views · spike · log vol_ratio"]
+    f2["calendar<br/>days to / since an event<br/>day of week · month"]
+    f3["config/retailers.csv<br/>is_online"]
+  end
+
+  subgraph TRAIN["src/ml/train.py · Spark MLlib Pipelines"]
+    split["TIME SPLIT, purged<br/>train 2016–2022 · choose on 2023<br/>test 2024–2025"]
+    cands["CANDIDATES<br/>logistic regression (scaled)<br/>gradient-boosted trees<br/>classes weighted equally"]
+    pick["PICK on 2023 by PR-AUC<br/>→ trees, depth 3<br/>refit on 2016–2023"]
+    test{"TEST 2024–2025<br/>ROC-AUC 0.69 · PR-AUC 0.135<br/>top 5% hit 21.5% vs 5.2% base<br/>baseline |z_ar|: 0.58"}
+  end
+
+  model[("data/models/big_move<br/>PipelineModel + alert cut-off")]
+  results[("data/results/<br/>ml_metrics · ml_test_predictions<br/>ml_feature_importance · ml charts")]
+
+  subgraph LIVE["src/streaming/job.py · each micro-batch"]
+    score["score today's rows<br/>inside the JVM<br/>no Python on workers"]
+    preds[("data/stream/predictions<br/>p_big_move_next<br/>big_move_alert = top 5%")]
+  end
+
+  subgraph DASH["src/dashboard/app.py · on a laptop and hosted · diagram 12"]
+    d1["reads finished batches only<br/>_SUCCESS marker · refreshes every 5 s"]
+    d2["today's alerts · tomorrow's watchlist<br/>event CARs as windows close<br/>alerts per day · one retailer's path"]
+    d3["views: Live stream · Replay any years<br/>Event history & forecast · About"]
+  end
+
+  signals --> FEAT --> split --> cands --> pick --> test
+  pick --> model
+  test --> results
+  model --> score --> preds
+  signals --> d1
+  preds --> d1
+  d1 --> d2 --> d3

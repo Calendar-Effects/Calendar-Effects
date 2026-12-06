@@ -1,0 +1,30 @@
+%% Calendar Effects · 4 of 8 · Replaying ten years as if they were happening live.
+%% Paste into Miro: Creation bar > Diagram > Build with code.
+flowchart LR
+  master[("clean/master.parquet<br/>10 years, 98,046 rows")]
+
+  subgraph KAFKA["The real way · Kafka · Sanchi"]
+    create["scripts/create_topics.py<br/>makes the topic once<br/>1 partition = one ordered line of messages"]
+    producer["src/producers/replay_master.py · the PRODUCER<br/>sorts rows by date, then ticker<br/>sends each row as one JSON message, key = ticker<br/>waits --seconds-per-day between trading days, 0.1 s = about 4 min"]
+    late["--late-fraction 0.02 --late-days 3<br/>holds back about 2% of messages<br/>and sends them 3 trading days late<br/>to test how the job handles late data"]
+    topic[["Kafka TOPIC calendar-effects-master<br/>on the course cluster node1.local:9092, node2.local:9092<br/>a durable queue: messages stay until expired"]]
+    peek["scripts/peek_topic.py<br/>prints the first few messages, to check"]
+  end
+
+  subgraph FILES["The laptop way · no Kafka needed"]
+    tofiles["src/producers/replay_to_files.py<br/>same messages and the same late option,<br/>written as JSON-lines files instead"]
+    folder[/"data/replay/00000.json, 00001.json ...<br/>one file per 5 trading days"/]
+  end
+
+  msg["ONE MESSAGE looks like<br/>ticker WMT, date 2024-11-29, adj_close 92.1,<br/>volume 12000000, ret 0.012, vol_ratio 1.4,<br/>views 6500.0, event_type black_friday,<br/>country US, retailer_type store<br/>empty values are sent as null"]
+
+  job["src/streaming/job.py<br/>--source kafka reads the topic<br/>--source files reads the folder, one file per micro-batch"]
+
+  master --> producer
+  create --> topic
+  late -.-> producer
+  producer --> topic
+  topic --> peek
+  topic --> job
+  master --> tofiles --> folder --> job
+  producer -.-> msg

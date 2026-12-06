@@ -1,0 +1,65 @@
+%% Calendar Effects · Guide 2 · What is studied, and the rules every script follows · goes next to diagram 02-config-and-shared-rules.mmd
+%% Miro: paste onto a board, or Creation bar > Diagram > Build with code. Read top to bottom.
+flowchart TB
+  T["GUIDE 2 · CONFIG AND SHARED RULES<br/>config/ · src/common/ · AGENTS.md"]
+
+  subgraph S1["1 · config/ · WHAT IS STUDIED · add a row, not code"]
+    direction TB
+    f1["retailers.csv<br/>38 in scope, online or store"]
+    f2["event_types.csv<br/>6 in-scope events, each with a date rule"]
+    f3["event_dates.csv<br/>hand-listed dates, each with a source"]
+    f4["wiki_articles.csv<br/>Wikipedia title per ticker"]
+    f5["retail_series.csv<br/>FRED code → category"]
+  end
+
+  subgraph S2["2 · DATE RULES · how event dates are worked out"]
+    direction TB
+    d1["fixed:10-31<br/>same day every year · Halloween"]
+    d2["nth_weekday:11:thu:4<br/>4th Thursday · US Thanksgiving"]
+    d3["offset:us_thanksgiving:+1<br/>days after another event · Black Friday"]
+    d4["listed<br/>dates in event_dates.csv<br/>Prime Day, Chinese New Year"]
+  end
+
+  subgraph S3["3 · study.py · THE NUMBERS, written once"]
+    direction TB
+    n1["PERIOD<br/>2016 to 2025"]
+    n2["MARKET<br/>SPY"]
+    n3["EVENT WINDOW<br/>−5 to +5 trading days"]
+    n4["ESTIMATION<br/>120 trading days, at least 100"]
+    n5["ABNORMAL DAY<br/>z beyond ±1.96"]
+    n6["ATTENTION SPIKE<br/>z ≥ 3 vs the last 28 days"]
+  end
+
+  subgraph S4["4 · DATA CONTRACTS · src/common/contracts.py"]
+    direction TB
+    c1["A CONTRACT<br/>a table's promised columns and types"]
+    c2["WRITTEN TWICE<br/>data-contracts.md + contracts.py<br/>a test keeps them equal"]
+    c3["require_contract<br/>refuses to save a wrong table"]
+    c4["expand_events<br/>date rules → real dates, never saved"]
+    c5["settings.py<br/>every path + the Kafka servers"]
+  end
+
+  subgraph S5["5 · TEAM RULES · AGENTS.md 1–11"]
+    direction TB
+    t1["DATA<br/>contracts are law · UTC<br/>no look-ahead"]
+    t2["GIT<br/>commit your own work<br/>log AI help"]
+    t3["CODE<br/>never type a value twice<br/>tests before every commit"]
+  end
+
+  T --> S1 --> S2 --> S3 --> S4 --> S5
+
+  classDef head fill:#2C2C2A,stroke:#2C2C2A,color:#FFFFFF
+  classDef idea fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef num fill:#FAEEDA,stroke:#854F0B,color:#633806
+  classDef file fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+  classDef step fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  class T head
+  class f1,f2,f3,f4,f5,t1,t2,t3 file
+  class d1,d2,d3,d4,c1,c2 idea
+  class n1,n2,n3,n4,n5,n6 num
+  class c3,c4,c5 step
+  style S1 fill:#FFFFFF,stroke:#B4B2A9
+  style S2 fill:#FFFFFF,stroke:#B4B2A9
+  style S3 fill:#FFFFFF,stroke:#B4B2A9
+  style S4 fill:#FFFFFF,stroke:#B4B2A9
+  style S5 fill:#FFFFFF,stroke:#B4B2A9

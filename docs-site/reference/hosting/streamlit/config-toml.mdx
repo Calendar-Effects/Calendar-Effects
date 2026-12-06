@@ -1,0 +1,32 @@
+---
+title: "hosting/streamlit/config.toml"
+sidebarTitle: "config.toml"
+description: "Streamlit settings for the hosted dashboard (copied to .streamlit/config.toml). Colours go in separate light and dark themes: a plain [theme] section would replace Streamlit's Light and Dark themes and hide the viewer's System / Light / Dark choice in the app menu."
+---
+
+`hosting/streamlit/config.toml` · chapter [The dashboard and publishing](/tour/09-dashboards-and-publishing), file 11 · 14 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/hosting/streamlit/config.toml)
+
+## What it does
+
+Streamlit settings for the hosted dashboard (copied to .streamlit/config.toml).
+Colours go in separate light and dark themes: a plain [theme] section would replace Streamlit's
+Light and Dark themes and hide the viewer's System / Light / Dark choice in the app menu.
+
+## Source
+
+```toml title="hosting/streamlit/config.toml" lines expandable
+# Streamlit settings for the hosted dashboard (copied to .streamlit/config.toml).
+# Colours go in separate light and dark themes: a plain [theme] section would replace Streamlit's
+# Light and Dark themes and hide the viewer's System / Light / Dark choice in the app menu.
+[theme.light]
+primaryColor = "#2a78d6"
+
+[theme.dark]
+primaryColor = "#3987e5"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+```

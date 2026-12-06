@@ -1,0 +1,60 @@
+%% Calendar Effects · Guide 3 · ETL: getting and cleaning the data · goes next to diagram 03-etl.mmd
+%% Miro: paste onto a board, or Creation bar > Diagram > Build with code. Read top to bottom.
+flowchart TB
+  T["GUIDE 3 · ETL · GETTING AND CLEANING THE DATA<br/>etl/ · raw/ → clean/"]
+
+  subgraph S1["1 · WHAT ETL MEANS"]
+    direction TB
+    a1["EXTRACT<br/>download"]
+    a2["TRANSFORM<br/>clean into a fixed shape"]
+    a3["LOAD<br/>save as a Parquet table"]
+    a4["raw/ vs clean/<br/>raw is never committed<br/>clean is small and committed"]
+  end
+
+  subgraph S2["2 · STOCK PRICES · Mahad"]
+    direction LR
+    p1["YAHOO FINANCE<br/>38 retailers + SPY"] --> p2["prices_download.py<br/>split-adjusted closes"] --> p3["prices_clean.py<br/>ret · vol_ratio · PySpark"] --> p4[("prices.parquet<br/>98,046 rows")]
+  end
+
+  subgraph S3["3 · WIKIPEDIA PAGE VIEWS · Sanchi"]
+    direction LR
+    v1["WIKIMEDIA API<br/>daily views, no bots"] --> v2["pageviews_download.py<br/>one JSON per article"] --> v3["pageviews_clean.py<br/>renamed titles added<br/>missing days → 0"] --> v4[("pageviews.parquet<br/>views per ticker per day")]
+  end
+
+  subgraph S4["4 · RETAIL SALES · Areej"]
+    direction LR
+    r1["FRED<br/>6 US Census series"] --> r2["retail_clean.py<br/>monthly change<br/>release date ≈ the 15th"] --> r3[("retail_sales.parquet<br/>not used by the pipeline yet")]
+  end
+
+  subgraph S5["5 · THE MASTER JOIN · join_master.py · Sanchi"]
+    direction LR
+    m1["START FROM PRICES<br/>1 row per stock-day"] --> m2["+ VIEWS<br/>empty for SPY"] --> m3["+ EVENT<br/>from expand_events"] --> m4["+ LABELS<br/>country, retailer_type"] --> m5[("master.parquet<br/>98,046 rows<br/>what Kafka replays")]
+  end
+
+  subgraph S6["6 · WATCH OUT"]
+    direction TB
+    w1["NO US THANKSGIVING ROWS<br/>the market is closed that day"]
+    w2["PRIME DAY<br/>labelled on each of its days"]
+    w3["TWO EVENTS ON ONE DAY<br/>the join stops: rows would double"]
+  end
+
+  T --> S1 --> S2 --> S3 --> S4 --> S5 --> S6
+
+  classDef head fill:#2C2C2A,stroke:#2C2C2A,color:#FFFFFF
+  classDef idea fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef step fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef file fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+  classDef win fill:#EAF3DE,stroke:#3B6D11,color:#27500A
+  classDef warn fill:#FAECE7,stroke:#993C1D,color:#712B13
+  class T head
+  class a1,a2,a3,a4 idea
+  class p1,v1,r1 file
+  class p2,p3,v2,v3,r2,m1,m2,m3,m4 step
+  class p4,v4,r3,m5 win
+  class w1,w2,w3 warn
+  style S1 fill:#FFFFFF,stroke:#B4B2A9
+  style S2 fill:#FFFFFF,stroke:#B4B2A9
+  style S3 fill:#FFFFFF,stroke:#B4B2A9
+  style S4 fill:#FFFFFF,stroke:#B4B2A9
+  style S5 fill:#FFFFFF,stroke:#B4B2A9
+  style S6 fill:#FFFFFF,stroke:#B4B2A9

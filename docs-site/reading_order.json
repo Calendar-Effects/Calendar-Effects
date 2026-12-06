@@ -1,0 +1,189 @@
+{
+  "_about": "The reading order of the whole codebase, one chapter per stage (decision 0011). Every tracked code, config and tooling file must appear in exactly one chapter: tests/test_docs_site.py fails otherwise. When you add a file, put it where a reader meets it, then run python3 scripts/build_docs.py.",
+  "repository": "https://github.sfu.ca/aba395/Calendar-Effects",
+  "chapters": [
+    {
+      "id": "01-orientation",
+      "title": "Orientation",
+      "summary": "What the project is, what one command runs, and what it installs.",
+      "diagrams": [
+        "01-big-picture",
+        "08-running-it"
+      ],
+      "files": [
+        "README.md",
+        "run_everything.sh",
+        "requirements.txt",
+        "requirements-dev.txt",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "id": "02-shared-rules",
+      "title": "Shared rules",
+      "summary": "The settings, schemas and config lists every other file obeys.",
+      "diagrams": [
+        "02-config-and-shared-rules"
+      ],
+      "files": [
+        "src/common/__init__.py",
+        "src/common/study.py",
+        "src/common/settings.py",
+        "src/common/contracts.py",
+        "config/event_types.csv",
+        "config/event_dates.csv",
+        "config/retailers.csv",
+        "config/wiki_articles.csv",
+        "config/retail_series.csv"
+      ]
+    },
+    {
+      "id": "03-building-a-row",
+      "title": "Building a row",
+      "summary": "Downloading and cleaning prices and pageviews into one row per stock per trading day.",
+      "diagrams": [
+        "03-etl"
+      ],
+      "files": [
+        "etl/prices_download.py",
+        "etl/prices_clean.py",
+        "etl/pageviews_download.py",
+        "etl/pageviews_clean.py",
+        "etl/retail_clean.py",
+        "etl/build_events.py",
+        "etl/join_master.py"
+      ]
+    },
+    {
+      "id": "04-replaying",
+      "title": "Replaying the data",
+      "summary": "Sending the rows, one trading day at a time, through Kafka or a folder of files.",
+      "diagrams": [
+        "04-kafka-replay"
+      ],
+      "files": [
+        "src/producers/replay_to_files.py",
+        "scripts/create_topics.py",
+        "src/producers/replay_master.py",
+        "scripts/peek_topic.py"
+      ]
+    },
+    {
+      "id": "05-streaming",
+      "title": "The streaming job",
+      "summary": "Spark Structured Streaming turns each day's rows into abnormal returns, attention spikes and event CARs.",
+      "diagrams": [
+        "05-streaming-job"
+      ],
+      "files": [
+        "src/streaming/__init__.py",
+        "src/streaming/job.py",
+        "src/streaming/signals.py",
+        "scripts/check_streaming.py"
+      ]
+    },
+    {
+      "id": "06-batch-study",
+      "title": "The batch event study",
+      "summary": "The same numbers computed a second, independent way, with the statistics, charts and the results pack for the report.",
+      "diagrams": [
+        "06-batch-event-study"
+      ],
+      "files": [
+        "src/eventstudy/__init__.py",
+        "src/eventstudy/car.py",
+        "src/eventstudy/stats.py",
+        "src/eventstudy/charts.py",
+        "scripts/export_results.py"
+      ]
+    },
+    {
+      "id": "07-comparing",
+      "title": "Comparing the answers",
+      "summary": "Checking that the stream and the batch study agree, window by window.",
+      "diagrams": [
+        "07-checks-and-guardrails"
+      ],
+      "files": [
+        "src/streaming/compare.py",
+        "scripts/compare_stream_batch.py"
+      ]
+    },
+    {
+      "id": "08-machine-learning",
+      "title": "The big-move model",
+      "summary": "A Spark MLlib model, trained on the stream's output, that scores tomorrow's big moves live.",
+      "diagrams": [
+        "11-ml-and-dashboard"
+      ],
+      "files": [
+        "src/ml/__init__.py",
+        "src/ml/features.py",
+        "src/ml/train.py"
+      ]
+    },
+    {
+      "id": "09-dashboards-and-publishing",
+      "title": "The dashboard and publishing",
+      "summary": "One Streamlit dashboard, on a laptop and hosted: live runs, the recorded replay and each event's history; and the Hugging Face dataset and model.",
+      "diagrams": [],
+      "files": [
+        "src/dashboard/__init__.py",
+        "src/dashboard/app.py",
+        "src/dashboard/reloader.py",
+        "src/hosting/__init__.py",
+        "src/hosting/snapshot.py",
+        "src/hosting/live.py",
+        "scripts/demo_live.sh",
+        "hosting/workflows/live-stream.yml",
+        "hosting/live-stream/README.md",
+        "hosting/streamlit/requirements.txt",
+        "hosting/streamlit/config.toml",
+        "hosting/streamlit/README.md",
+        "hosting/space/index.html",
+        "src/hosting/publish_hf.py",
+        "hosting/cards/dataset.md",
+        "hosting/cards/model.md",
+        "hosting/cards/space.md"
+      ]
+    },
+    {
+      "id": "10-tests-and-tooling",
+      "title": "Tests and team tooling",
+      "summary": "The tests that guard all of the above, and the setup that keeps four people and their AI assistants in step.",
+      "diagrams": [],
+      "files": [
+        "tests/test_contracts.py",
+        "tests/test_config.py",
+        "tests/test_event_calendar.py",
+        "tests/test_expand_events.py",
+        "tests/test_clean_files.py",
+        "tests/test_no_hardcoding.py",
+        "tests/test_streaming_signals.py",
+        "tests/test_eventstudy.py",
+        "tests/test_compare.py",
+        "tests/test_ml_features.py",
+        "tests/test_dashboard.py",
+        "tests/test_hosting.py",
+        "tests/test_docs_site.py",
+        "tests/test_ai_usage.py",
+        "tests/test_commit_hook.py",
+        "pyrightconfig.json",
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        ".claude/settings.json",
+        ".claude/hooks/session-brief.sh",
+        ".claude/hooks/pre-commit-tests.sh",
+        "scripts/build_docs.py",
+        "scripts/sync_docs_site.sh",
+        "scripts/sync_dashboard_app.sh",
+        "scripts/sync_live_stream.sh",
+        "scripts/sync_public_repo.sh",
+        "scripts/install_git_hooks.sh",
+        "scripts/install_workflows.sh",
+        "CITATION.cff"
+      ]
+    }
+  ]
+}
