@@ -140,3 +140,14 @@
     - the public copy.
   - Watched the final video, tried the dashboard filter on the hosted app, and looked at the public repository.
 
+## 2026-12-06 (report fixes, video link)
+- **Tool:** Claude Code
+- **AI did:**
+  - Pulled the team's handoffs, checked the report's AI usage section against everyone's logs, and drafted the handoff instructions I sent the team.
+  - Rewrote three AI cards on page 5 and the provenance line on page 1 by editing the PDF directly; checked that pages 2–4 are pixel-identical, that page 1's links still work, and that the new text copies cleanly.
+  - Traced every number in the report to its source.
+  - Checked that the OneDrive link opens without signing in, added it to the README, and wrote this handoff.
+- **I did:**
+  - Collected the team's handoffs, and chose to fix the report myself instead of waiting for Anushiya.
+  - Questioned whether the "Every number is from docs/results/README.md" line was true, and approved the new wording.
+  - Uploaded the final video to OneDrive and shared the link.

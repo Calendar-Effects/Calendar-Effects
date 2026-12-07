@@ -4,7 +4,7 @@ sidebarTitle: "README.md"
 description: "Calendar Effects"
 ---
 
-`README.md` · chapter [Orientation](/tour/01-orientation), file 1 · 124 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/README.md)
+`README.md` · chapter [Orientation](/tour/01-orientation), file 1 · 125 lines · [open in the repository](https://github.sfu.ca/aba395/Calendar-Effects/blob/main/README.md)
 
 ## What it does
 
@@ -24,6 +24,7 @@ Do retail stocks and public attention react to calendar events: Black Friday, Cy
 We replay ten years of daily prices and Wikipedia page views for 38 US-listed retailers (plus the S&P 500 as the market) through Kafka into Spark Structured Streaming. The pipeline flags abnormal returns and attention spikes around every event in an expandable calendar (`config/event_types.csv`), computes each event's cumulative abnormal return the moment its window closes, and scores a Spark MLlib model that predicts tomorrow's big moves. A batch market-model event study gives the answer key, and a live dashboard shows the alerts as they happen.
 
 > **For markers:** the `final` tag marks the submitted version. Things worth looking at:
+> - **The video:** a 10-minute walkthrough and demo, [on OneDrive](https://1sfu-my.sharepoint.com/:v:/g/personal/mma447_sfu_ca/IQAlriVuSOX2T5tseuq2DG-tATdVVw5IGDTZgAQ-vsaEbGE?e=8HLzce) (opens without signing in; captions are burned in).
 > - **Streaming:** `src/streaming/job.py` (watermark, stream-stream join with the market, per-ticker state with `applyInPandasWithState`, idempotent `foreachBatch` output), run locally and on the SFU cluster (YARN + the course Kafka), with late data.
 > - **Streaming = batch, exactly:** all 2,280 event windows match an independently written batch event study (`scripts/compare_stream_batch.py`) to about 1e-15, and every daily value matches a direct numpy recomputation (`scripts/check_streaming.py`).
 > - **Machine learning:** `src/ml/` trains a Spark MLlib model on the stream's output with a time-ordered, purged split and scores it live in the streaming job (decision 0007).

@@ -17,10 +17,10 @@ Each person edits **only their own section**, which keeps merge conflicts away. 
 - **Updated:** 2026-12-06
 
 ## Mahad (was C)
-- **Now:** Code complete, and the final video is rendered: `project/video/Calendar Effects - final.mp4` (9:58.9, 4K, captions burned in), waiting for the team's review. "Retailer to follow" on the dashboard now filters the whole page. A public read-only copy of the code is at https://github.com/Calendar-Effects/Calendar-Effects, without prices or history (decision 0016). Decisions 0001–0016 agreed.
-- **Next:** upload the video to Google Drive and submit the link with the report; add the video link to the README; tag `final` when the report and video are submitted.
-- **Blocked on:** the team's review of the video and a licence for the public copy. Teammates: run `scripts/install_git_hooks.sh` once more after `/sync`.
-- **Updated:** 2026-12-05
+- **Now:** All done. The final video (9:58.9, 4K, captions burned in) is on OneDrive, linked under "For markers" in the README and openable without signing in. The report in `Final submission/` has the updated AI cards and a corrected provenance line (`docs/handoffs/2026-12-06-mahad-video-link-and-report-fixes.md`). Code complete; decisions 0001–0016 agreed; public copy at https://github.com/Calendar-Effects/Calendar-Effects (decision 0016).
+- **Next:** tag `final` on this commit and submit the report and the video link on CourSys.
+- **Blocked on:** nothing. A licence for the public copy is still open (optional).
+- **Updated:** 2026-12-06
 
 ## Areej (was D)
 - **Now:** Batch event study (#2), answer key (#8) and charts (#10) done, results reviewed after the study grew to 38 retailers (2,280 of 2,280 events match the stream). Prepared the planning document (for the report and presentation) and explained slides 11 to 15 of the video presentation (`docs/handoffs/2026-12-06-areej-planning-and-presentation.md`).
