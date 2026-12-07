@@ -7,16 +7,16 @@ Each person edits **only their own section**, which keeps merge conflicts away. 
 **Current phase:** report and video (Nov 23 to the Dec 8 target; deadline Dec 11). The code is complete; every command is in `docs/running.md`. Sections follow the name-based split in `AGENTS.md`; old role letters in brackets.
 
 ## Anushiya (was A)
-- **Now:**
-- **Next:** Phase 1 price download and event calendar
-- **Blocked on:**
-- **Updated:**
+- **Now:** Final report done: 5 pages, every required section, restyled like the deck with six charts, numbers from `docs/results/README.md`, and an AI Usage Report with one card per member from `docs/ai-usage/` (`docs/handoffs/2026-12-06-anushiya-final-report.md`). Earlier: the event-calendar expander (`common.contracts.expand_events`), the ticker list, the spike-rule check and `run_everything.sh`.
+- **Next:** nothing left on my side; waiting for the `final` tag and submission.
+- **Blocked on:** nothing. Team: a last read of the report PDF; Sanchi, check your AI-usage card.
+- **Updated:** 2026-12-06
 
 ## Sanchi (was B)
-- **Now:** Late-data test (#7) done on the cluster: 527 of 27,654 messages (1.9%) sent 3 trading days late, and the stream still matches the direct computation and Areej's answer key in 600 of 600 windows (`docs/handoffs/2026-11-18-sanchi-late-data-test.md`). Pageviews ETL, `clean/master.parquet`, Kafka topic script and `replay_master.py` done earlier.
-- **Next:** review my files under decision 0005; report results section (Nov 23 onward); video walkthrough for Mahad by Nov 28.
+- **Now:** All my tasks done. Pageviews ETL, `clean/master.parquet`, Kafka topic script and `replay_master.py`; late-data test (#7) passed on the cluster (600 of 600 windows match). Proposed the prediction-model and dashboard extension, wrote the report's first draft, drafted the final report with Anushiya and did its final read, and recorded the video's opening (introduction, research questions, event-study method). AI-usage log complete (`docs/handoffs/2026-12-06-sanchi-final-handoff.md`).
+- **Next:** nothing; ready for submission.
 - **Blocked on:** nothing.
-- **Updated:** 2026-11-18
+- **Updated:** 2026-12-06
 
 ## Mahad (was C)
 - **Now:** Code complete, and the final video is rendered: `project/video/Calendar Effects - final.mp4` (9:58.9, 4K, captions burned in), waiting for the team's review. "Retailer to follow" on the dashboard now filters the whole page. A public read-only copy of the code is at https://github.com/Calendar-Effects/Calendar-Effects, without prices or history (decision 0016). Decisions 0001–0016 agreed.
@@ -25,11 +25,10 @@ Each person edits **only their own section**, which keeps merge conflicts away. 
 - **Updated:** 2026-12-05
 
 ## Areej (was D)
-- **Now:** Batch event study (#2) and answer key (#8) done: `python3 src/eventstudy/car.py` writes `data/results/batch_event_car.parquet` (contract `batch_event_car`, same columns as `stream_event_car`); its 600 CARs match the streaming logic to ~1e-15. `python3 src/eventstudy/stats.py` writes the significance and trend tables.
-- **Charts (#10) done:** `python3 src/eventstudy/charts.py` writes five PNGs to `data/results/charts/` (CAR path, CAR by event, online vs store, over the years, attention vs returns).
-- **Next:** confirm decision 0004's study settings; report intro and editing.
-- **Blocked on:**
-- **Updated:** 2026-11-17
+- **Now:** Batch event study (#2), answer key (#8) and charts (#10) done, results reviewed after the study grew to 38 retailers (2,280 of 2,280 events match the stream). Prepared the planning document (for the report and presentation) and explained slides 11 to 15 of the video presentation (`docs/handoffs/2026-12-06-areej-planning-and-presentation.md`).
+- **Next:** Nothing left on my side; waiting for the `final` tag and submission.
+- **Blocked on:** nothing.
+- **Updated:** 2026-12-06
 
 ## Phase 0 checklist
 - [x] Proposal submitted

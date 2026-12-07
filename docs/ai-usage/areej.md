@@ -14,3 +14,8 @@
 - **Tool:** Claude Code
 - **What I did:** Went over the updated results after the study grew from 10 to 38 retailers. My batch answer key and Mahad's live stream still agree on every event (2,280 out of 2,280). The main findings changed: Prime Day is no longer a clear effect. What stands out now is that store retailers (like Walmart and Target) did about 1.1% better than normal around events overall, and online retailers (like Amazon and eBay) did about 3.6% worse than normal around Halloween. Most other results could just be luck.
 - **How I used AI:** used Claude to go through the updated results and explain what changed, in simple terms.
+
+## 2026-12-06
+- **Tool:** Claude Code
+- **AI did:** Helped me prioritise and list what the report and the presentation should contain (the planning document). Understood concepts using Claude to explain the presentation more effectively.
+- **I did:** I structured the planning document around our results. I explained slides 11 to 15 of the video presentation.
